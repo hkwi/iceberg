@@ -55,6 +55,14 @@ import org.apache.iceberg.rest.responses.LoadTableResponse;
 import org.apache.iceberg.util.LocationUtil;
 import org.apache.iceberg.util.PropertyUtil;
 
+/**
+ * REST-backed table operations for both plaintext and encrypted tables.
+ *
+ * <p>This class currently combines REST table operations with encryption-related metadata and file
+ * I/O handling. A future design could separate the encrypted behavior into an {@code
+ * EncryptedRESTTableOperations} decorator or equivalent. Until then, the KMS client is optional for
+ * plaintext tables.
+ */
 class RESTTableOperations implements TableOperations {
   private static final String METADATA_FOLDER_NAME = "metadata";
 
