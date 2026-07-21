@@ -3194,12 +3194,11 @@ public class TestRESTCatalog extends CatalogTests<RESTCatalog> {
           Supplier<Map<String, String>> readHeaders,
           Supplier<Map<String, String>> mutationHeaders,
           FileIO fileIO,
-          KeyManagementClient kmsClient,
           TableMetadata current,
           Set<Endpoint> supportedEndpoints) {
         RESTTableOperations ops =
             new CustomRESTTableOperations(
-                restClient, path, mutationHeaders, fileIO, kmsClient, current, supportedEndpoints);
+                restClient, path, mutationHeaders, fileIO, null, current, supportedEndpoints);
         RESTTableOperations spy = Mockito.spy(ops);
         capturedOps.set(spy);
         return spy;
@@ -3212,7 +3211,6 @@ public class TestRESTCatalog extends CatalogTests<RESTCatalog> {
           Supplier<Map<String, String>> readHeaders,
           Supplier<Map<String, String>> mutationHeaders,
           FileIO fileIO,
-          KeyManagementClient kmsClient,
           RESTTableOperations.UpdateType updateType,
           List<MetadataUpdate> createChanges,
           TableMetadata current,
@@ -3223,7 +3221,7 @@ public class TestRESTCatalog extends CatalogTests<RESTCatalog> {
                 path,
                 mutationHeaders,
                 fileIO,
-                kmsClient,
+                null,
                 updateType,
                 createChanges,
                 current,

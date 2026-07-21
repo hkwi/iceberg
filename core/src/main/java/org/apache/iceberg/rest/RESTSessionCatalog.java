@@ -583,7 +583,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
               Map::of,
               mutationHeaders,
               tableFileIO(context, tableConf, credentials),
-              keyManagementClient,
               tableMetadata,
               endpoints);
 
@@ -727,7 +726,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
             Map::of,
             mutationHeaders,
             tableFileIO(context, tableConf, response.credentials()),
-            keyManagementClient,
             response.tableMetadata(),
             endpoints);
 
@@ -997,7 +995,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
               Map::of,
               mutationHeaders,
               tableFileIO(context, tableConf, response.credentials()),
-              keyManagementClient,
               response.tableMetadata(),
               endpoints);
 
@@ -1031,7 +1028,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
               Map::of,
               mutationHeaders,
               tableFileIO(context, tableConf, response.credentials()),
-              keyManagementClient,
               RESTTableOperations.UpdateType.CREATE,
               createChanges(meta),
               meta,
@@ -1097,7 +1093,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
               Map::of,
               mutationHeaders,
               tableFileIO(context, tableConf, response.credentials()),
-              keyManagementClient,
               RESTTableOperations.UpdateType.REPLACE,
               changes.build(),
               base,
@@ -1246,7 +1241,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
    * @param mutationHeaderSupplier a supplier for additional HTTP headers to include in mutation
    *     requests (POST/DELETE)
    * @param fileIO the FileIO implementation for reading and writing table metadata and data files
-   * @param kmsClient the {@link KeyManagementClient} for encrypted tables
    * @param current the current table metadata
    * @param supportedEndpoints the set of supported REST endpoints
    * @return a new RESTTableOperations instance
@@ -1257,7 +1251,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
       Supplier<Map<String, String>> readHeaders,
       Supplier<Map<String, String>> mutationHeaderSupplier,
       FileIO fileIO,
-      KeyManagementClient kmsClient,
       TableMetadata current,
       Set<Endpoint> supportedEndpoints) {
     return new RESTTableOperations(
@@ -1266,7 +1259,7 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
         readHeaders,
         mutationHeaderSupplier,
         fileIO,
-        kmsClient,
+        keyManagementClient,
         current,
         supportedEndpoints);
   }
@@ -1285,7 +1278,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
    * @param mutationHeaderSupplier a supplier for additional HTTP headers to include in mutation
    *     requests (POST/DELETE)
    * @param fileIO the FileIO implementation for reading and writing table metadata and data files
-   * @param kmsClient the {@link KeyManagementClient} for encrypted tables
    * @param updateType the {@link RESTTableOperations.UpdateType} being performed
    * @param createChanges the list of metadata updates to apply during table creation or replacement
    * @param current the current table metadata (may be null for CREATE operations)
@@ -1298,7 +1290,6 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
       Supplier<Map<String, String>> readHeaders,
       Supplier<Map<String, String>> mutationHeaderSupplier,
       FileIO fileIO,
-      KeyManagementClient kmsClient,
       RESTTableOperations.UpdateType updateType,
       List<MetadataUpdate> createChanges,
       TableMetadata current,
@@ -1309,7 +1300,7 @@ public class RESTSessionCatalog extends BaseViewSessionCatalog
         readHeaders,
         mutationHeaderSupplier,
         fileIO,
-        kmsClient,
+        keyManagementClient,
         updateType,
         createChanges,
         current,
